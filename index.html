@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОГЭ: глагол to be (времена) — игра</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #405e6b, #263b44);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .arena {
+            max-width: 880px;
+            width: 100%;
+            background: #f2e4cf;
+            border-radius: 80px 80px 40px 40px;
+            box-shadow: 0 20px 0 #4e6873, 0 30px 30px #192c34;
+            padding: 30px 25px 35px;
+            border: 6px solid #dbb16c;
+        }
+
+        .top {
+            background: #b2a17c;
+            border-radius: 60px 60px 30px 30px;
+            padding: 22px 20px;
+            text-align: center;
+            border: 6px solid #997d44;
+            margin-bottom: 20px;
+        }
+
+        .top h1 {
+            font-size: 2.8rem;
+            background: #fcf0cb;
+            display: inline-block;
+            padding: 12px 55px;
+            border-radius: 120px;
+            color: #1e5f54;
+            border: 6px solid #ae863d;
+            font-weight: 900;
+            letter-spacing: 2px;
+            box-shadow: inset 0 -6px 0 #b39347;
+            margin-bottom: 12px;
+        }
+
+        .top p {
+            font-size: 2.1rem;
+            font-weight: 700;
+            background: #cde0bb;
+            padding: 12px 40px;
+            border-radius: 70px;
+            display: inline-block;
+            color: #1b5830;
+            border: 5px solid #618342;
+        }
+
+        .progress {
+            display: flex;
+            justify-content: space-between;
+            background: #2d5d64;
+            border-radius: 70px;
+            padding: 12px 30px;
+            margin: 20px 0 30px;
+            border: 5px solid #efbb6b;
+            color: #fcf0d5;
+            font-weight: 800;
+            font-size: 1.9rem;
+        }
+
+        .score, .qcounter {
+            background: #1b424a;
+            padding: 8px 40px;
+            border-radius: 80px;
+            border: 5px solid #f7c776;
+        }
+
+        .card {
+            background: #fcf3e1;
+            border-radius: 70px 70px 30px 30px;
+            padding: 30px 25px;
+            border: 6px solid #c69e50;
+            box-shadow: inset 0 0 0 4px #fbeacb, 0 14px 0 #7f6a41;
+        }
+
+        .sentence {
+            background: white;
+            border-radius: 50px;
+            padding: 45px 25px;
+            font-size: 2rem;
+            line-height: 1.5;
+            border: 6px solid #b2893b;
+            margin-bottom: 35px;
+            font-weight: 500;
+            color: #1c422c;
+            box-shadow: inset 0 6px 15px #bba15b;
+        }
+
+        .blank {
+            display: inline-block;
+            min-width: 150px;
+            background: #fde7c0;
+            border-bottom: 6px dashed #b46721;
+            font-weight: 800;
+            color: #b13d30;
+            font-size: 2.2rem;
+            text-align: center;
+            padding: 0 12px;
+            margin: 0 8px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 35px 0 30px;
+        }
+
+        .opt {
+            background: #eddaaf;
+            border: 6px solid #7a5d33;
+            color: #1d1d0d;
+            font-size: 2.2rem;
+            font-weight: 800;
+            padding: 18px 30px;
+            border-radius: 80px;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #5f4728, 0 8px 20px black;
+            transition: 0.06s;
+            text-transform: uppercase;
+            flex: 1 1 240px;
+            letter-spacing: 1.5px;
+        }
+
+        .opt:active {
+            transform: translateY(8px);
+            box-shadow: 0 2px 0 #5f4728;
+        }
+
+        .opt:disabled {
+            opacity: 0.5;
+            transform: translateY(6px);
+            box-shadow: 0 4px 0 #5f4728;
+            pointer-events: none;
+        }
+
+        .fb {
+            font-size: 2.2rem;
+            font-weight: 700;
+            padding: 22px 20px;
+            border-radius: 80px;
+            text-align: center;
+            background: #e3cfaa;
+            border: 5px solid #9d7532;
+            margin: 20px 0;
+            color: #19441f;
+        }
+
+        .next {
+            background: #4b7b6b;
+            border: none;
+            color: white;
+            font-size: 2.4rem;
+            font-weight: 800;
+            padding: 22px 30px;
+            border-radius: 90px;
+            width: 100%;
+            border-bottom: 10px solid #255240;
+            transition: 0.07s;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+        }
+
+        .next:active {
+            transform: translateY(8px);
+            border-bottom-width: 2px;
+        }
+
+        .next:disabled {
+            opacity: 0.3;
+            pointer-events: none;
+            transform: translateY(5px);
+        }
+
+        .gameover {
+            background: #efe0c5;
+            border-radius: 70px;
+            padding: 45px 25px;
+            text-align: center;
+            border: 7px solid #af802d;
+        }
+
+        .bigscore {
+            font-size: 5rem;
+            background: #c7e0af;
+            display: inline-block;
+            padding: 35px 85px;
+            border-radius: 180px;
+            margin: 30px 0;
+            border: 7px solid #48753a;
+            font-weight: 900;
+        }
+
+        .restart {
+            background: #c7944e;
+            font-size: 2.8rem;
+            padding: 22px 90px;
+            border-radius: 130px;
+            border: 7px solid #6d4a22;
+            font-weight: 800;
+            cursor: pointer;
+            color: #1e3a1e;
+            margin-top: 35px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #edd9b0;
+            margin-top: 25px;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+
+        .hint {
+            background: #fff8e5;
+            border-radius: 60px;
+            padding: 12px 20px;
+            margin-bottom: 15px;
+            border: 3px dashed #947235;
+            color: #21552b;
+            font-size: 1.5rem;
+            font-weight: 500;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="arena" id="arena">
+    <div class="top">
+        <h1>📌 TO BE</h1>
+        <p>am / is / are / was / were / will be / would be</p>
+    </div>
+    <div class="progress">
+        <span class="score" id="scoreDisplay">🏆 0</span>
+        <span class="qcounter" id="qcounterDisplay">🔹 1 / 20</span>
+    </div>
+    <div class="hint">
+        💡 подумай о времени (настоящее, прошлое, будущее, условное)
+    </div>
+    <div id="quizCard" class="card">
+        <!-- динамический рендер -->
+    </div>
+    <div class="footer">тренируй глагол to be</div>
+</div>
+
+<script>
+    (function() {
+        // ----- БАНК TO BE ИЗ ВСЕХ ФАЙЛОВ -----
+        const questions = [
+            // image 1
+            { sentence: "Linda shook his hand, Emma smiled and said: “We ______ happy to meet you, Tim.”", options: ["BE", "ARE"], correct: "ARE" },
+            { sentence: "It was about 6pm when I heard a knock on the door. It ______ Jason, my teenage neighbour.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "To me, it ______ a stupid waste of time but I certainly wasn’t going to tell Dad that.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "I looked around - there ______ nobody in my room and everything was in its usual place.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "She also said that it ______ fun to communicate face-to-face, to play out-of-doors and to visit friends’ homes.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "“But if there ______ no computers, I wouldn’t be able to communicate with my friends who live far away from me,” Michael replied.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "If I ______ older, I would explain to that lady how to talk to people politely.”", options: ["BE", "WERE"], correct: "WERE" }, // was также допустим, но в заданиях WERE
+            { sentence: "Her plans ______ ambitious. Anna wanted to buy a professional digital camera.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "His parents ______ very strict people but they didn’t approve of Paul’s habit.", options: ["NOT/BE", "WERE NOT"], correct: "WERE NOT" }, // вариант WERENOT в файле -> WERE NOT
+            // image 2
+            { sentence: "He also said that she ______ creative and had imagination.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "That ______ strange as Kate had never been fond of hiking.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "My son ______ five now and I hope to celebrate his tenth birthday in a new house.", options: ["BE", "IS"], correct: "IS" },
+            { sentence: "There ______ a cool wind blowing, the sun was bright in the sky and Stonehenge looked calm.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "Dana Miller was a bus driver. Her working hours ______ from 10.00 pm till 6.00 am.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "They probably were not trouble-free but there ______ many reasons for us to feel happy at school.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "We ______ tired and disappointed with the trip.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "When Carlos came home on Saturday, there ______ lots of people there.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "According to him, the roads ______ very dangerous because of the snow and ice.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "He ran out ... BOOM! There ______ a sound like someone hitting a drum.", options: ["BE", "WAS"], correct: "WAS" },
+            // image 3
+            { sentence: "“When your classes ______ over, I’ll pick you up, ok?”", options: ["BE", "ARE"], correct: "ARE" },
+            { sentence: "If we come and complete the other part tomorrow, the whole park ______ clean and tidy.", options: ["BE", "WILL BE"], correct: "WILL BE" },
+            { sentence: "Ben told her that he ______ ready to go.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "“No, I ______ hungry”, Ben answered, “I’ll have breakfast at your place.”", options: ["NOT/BE", "AM NOT"], correct: "AM NOT" },
+            { sentence: "There ______ lots of rings, ear-rings, bracelets and necklaces inside. I got them all out.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "I thought that ______ the end of it. But nothing of the kind - it still works properly!", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "“I wish the weather ______ more cheerful!” said Edmund.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "“There ______ nothing to be sorry about! It’s natural to feel nervous before your first flight.", options: ["BE", "IS"], correct: "IS" },
+            { sentence: "There ______ eight vehicles at the firehouse at that moment.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "But not everyone was happy! The boys said that it ______ a waste of time.", options: ["BE", "WAS"], correct: "WAS" },
+            // image 4
+            { sentence: "It ______ great to have her birthday on a special day like Christmas.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "The shopping centre building ______ impressive.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "There ______ a small stream of water and some palm trees that gave shade.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "When they arrived there ______ lots dogs on the contest ground.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "There ______ lots of people in the park at weekends and we enjoyed walking.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "Inside there ______ bits of wood, metal, and painted cloth.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "In those years there ______ lots of Dahl’s books in our home library.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "His films ______ a success. Thanks to them the governments of several African countries agreed to create 13 national parks.", options: ["BE", "WERE"], correct: "WERE" },
+            // image 5
+            { sentence: "If we didn’t have robots, our life ______ less comfortable and more dangerous.", options: ["BE", "WOULD BE"], correct: "WOULD BE" },
+            { sentence: "Mum often said “I wish our Lucky ______ less curious. I feel better when he is in the house, safe and lazy.”", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "There ______ nobody in it but he felt the delicious aroma of fresh baking.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "It was a great journey though there ______ some things I missed very much while being in France.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "It is a dynamic multicultural city, though there ______ so many historical buildings in it.", options: ["BE", "ARE"], correct: "ARE" },
+            { sentence: "Directly over the stage there ______ boxes where the most noble fans of the theatre had their seats.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "The day ______ cold and gloomy.", options: ["BE", "WAS"], correct: "WAS" },
+            { sentence: "When we arrived at the zoo, it was midday. There ______ a lot of people everywhere.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "Jane asked me about ... what her favourite films, colours, and flowers ______.", options: ["BE", "WERE"], correct: "WERE" },
+            { sentence: "I came up to my friend Laura and asked her: “What’s going on? Why ______ everyone so excited?”", options: ["BE", "IS"], correct: "IS" }
+        ];
+
+        // Перемешивание и лимит 20
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        const allShuffled = shuffle([...questions]);
+        const MAX_QS = 20;
+        const gameQuestions = allShuffled.slice(0, MAX_QS);
+
+        let cur = 0;
+        let score = 0;
+        let answered = false;
+
+        const quizCard = document.getElementById('quizCard');
+        const scoreSpan = document.getElementById('scoreDisplay');
+        const qcounterSpan = document.getElementById('qcounterDisplay');
+
+        function render() {
+            if (cur >= gameQuestions.length) {
+                finishGame();
+                return;
+            }
+
+            const q = gameQuestions[cur];
+            const parts = q.sentence.split('______');
+            let formatted = '';
+            for (let i = 0; i < parts.length; i++) {
+                formatted += parts[i];
+                if (i < parts.length - 1) {
+                    formatted += '<span class="blank">_____</span>';
+                }
+            }
+
+            quizCard.innerHTML = `
+                <div class="sentence">${formatted}</div>
+                <div class="options">
+                    ${q.options.map(opt => `<button class="opt" data-value="${opt}">${opt}</button>`).join('')}
+                </div>
+                <div class="fb" id="fbMsg">🤔 выбери форму глагола to be</div>
+                <button class="next" id="nextBtn" disabled>➡️ ДАЛЕЕ</button>
+            `;
+
+            const btns = document.querySelectorAll('.opt');
+            const nextBtn = document.getElementById('nextBtn');
+            const fb = document.getElementById('fbMsg');
+
+            btns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (answered) return;
+                    const chosen = e.target.dataset.value.trim();
+                    const correct = q.correct.trim();
+                    if (chosen === correct) {
+                        score++;
+                        fb.innerText = '✅ Верно!';
+                        fb.style.background = '#c8f0bc';
+                    } else {
+                        fb.innerText = `❌ Неверно. Правильно: ${q.correct}`;
+                        fb.style.background = '#fbc1c1';
+                    }
+                    answered = true;
+                    scoreSpan.innerText = `🏆 ${score}`;
+                    btns.forEach(b => b.disabled = true);
+                    nextBtn.disabled = false;
+                });
+            });
+
+            updateCounter();
+        }
+
+        function updateCounter() {
+            qcounterSpan.innerText = `🔹 ${cur+1} / ${gameQuestions.length}`;
+            scoreSpan.innerText = `🏆 ${score}`;
+        }
+
+        function nextHandler() {
+            if (!answered && cur < gameQuestions.length) return;
+            cur++;
+            answered = false;
+            if (cur < gameQuestions.length) {
+                render();
+            } else {
+                finishGame();
+            }
+        }
+
+        function finishGame() {
+            const total = gameQuestions.length;
+            const percent = Math.round((score / total) * 100);
+            quizCard.innerHTML = `
+                <div class="gameover">
+                    <h2 style="font-size: 3.8rem; color: #24522b;">🎉 ТРЕНИРОВКА TO BE</h2>
+                    <div class="bigscore">${score} / ${total}</div>
+                    <div style="font-size: 2.5rem; font-weight:700;">${percent}% правильных</div>
+                    <button class="restart" id="restartButton">🔄 ЗАНОВО</button>
+                </div>
+            `;
+            document.getElementById('restartButton').addEventListener('click', restartGame);
+            qcounterSpan.innerText = `🔹 ${total} / ${total}`;
+        }
+
+        function restartGame() {
+            const fresh = shuffle([...questions]);
+            gameQuestions.length = 0;
+            gameQuestions.push(...fresh.slice(0, MAX_QS));
+            cur = 0;
+            score = 0;
+            answered = false;
+            scoreSpan.innerText = '🏆 0';
+            qcounterSpan.innerText = `🔹 1 / ${gameQuestions.length}`;
+            render();
+        }
+
+        document.getElementById('arena').addEventListener('click', (e) => {
+            if (e.target.classList.contains('next')) {
+                nextHandler();
+            }
+        });
+
+        render();
+    })();
+</script>
+</body>
+</html>
